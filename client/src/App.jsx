@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import LandingPage from './LandingPage.jsx'
+import LandingPage from './LandingPage.jsx';
+import Navbar from './Navbar.jsx';
+import { Outlet } from 'react-router-dom';
 
 
 function App() {
@@ -7,8 +9,9 @@ function App() {
 
   return (
     <>
-   
-      <LandingPage />
+
+      <Navbar />
+      <Outlet />
     </>
   )
 }

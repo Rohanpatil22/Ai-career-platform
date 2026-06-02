@@ -9,20 +9,10 @@ function LandingPage() {
     return(
 
         <>
-        <nav>
-            <div className='flex items-center justify-between p-4 border-b-2 border-gray-300 shadow-md'>
-                <div className="text-2xl md:text-4xl font-bold text-[#2681B2FF]">Interview AI</div>
-                <div className="flex gap-4 items-center">
-                    <div><button className="bg-[#2681B2FF] text-white py-2 px-4 rounded-md text-sm md:text-lg cursor-pointer">Login</button></div>
-                    <div><button className="bg-[#2681B2FF] text-white py-2 px-4 rounded-md text-sm md:text-lg cursor-pointer    ">Sign Up</button></div>
-                </div>
-
-            </div>
-        </nav>
-
+       
         <section>
 
-            <div className="md:flex md:gap-8 md:items-center md:justify-center p-8 h-[500px] bg-[#eaeaea]">
+            <div className="md:flex md:gap-8 md:items-center md:justify-center p-8 h-[500px] bg-[#f9f5f5]">
 
                 <div className='w-full md:w-[40%]'><img src={mainImg} alt="Main Image" className='w-full h-auto' /></div>
                 <div>
@@ -44,7 +34,7 @@ function LandingPage() {
                 <div className="text-center"><img src={recruitment} alt="Recruitment" className='w-[50px] md:w-[100px] h-[50px] md:h-[100px] mx-auto ' /><span className="text-sm md:text-lg text-bold text-gray-800 mt-2">Job Matching</span></div>
             </div>
 
-            <div className="bg-[#eaeaea] p-8 mt-12">
+            <div className="bg-[#f9f5f5] p-8 mt-12">
             <div className="flex gap-4 md:gap-8 items-center justify-center ">
                 <div className="p-[1px] md:p-[3px] w-[20%] md:w-[33%] bg-gray-300"></div>
                 <div className="text-xl md:text-4xl font-bold text-gray-800">How It Works</div>
