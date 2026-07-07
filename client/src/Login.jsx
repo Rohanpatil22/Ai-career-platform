@@ -2,6 +2,7 @@ import react from 'react'
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from 'react-hook-form';
+import api from './services/api.js';
 
 
 const Login = () => {
@@ -14,16 +15,20 @@ const Login = () => {
 
     const onSubmit = async (data) => {
       
-        console.log(data)
         try {
             console.log("Login Data:", data);
 
             // API Call Later
             // await axios.post("/api/auth/login", data);
 
+            const res= await api.post("/auth/login", data);
+            console.log("Response from server:", res.data);
+            // Handle successful login (e.g., redirect, show success message)
+
             
         } catch (error) {
-            console.error(error);
+           console.log(error.response);
+    console.log(error.response.data);
          
         }
     };

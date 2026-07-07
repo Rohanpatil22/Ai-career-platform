@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
+import api from "./services/api.js";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -21,12 +22,16 @@ const Signup = () => {
 
       // Example API Call
       // const response = await axios.post("/api/auth/signup", data);
-
+      const response = await api.post("/auth/register", data);
+      console.log(response.data);
       alert("Account Created Successfully!");
 
       reset();
     } catch (error) {
-      console.log(error);
+      console.log("Full Error:", error);
+  console.log("Message:", error.message);
+  console.log("Code:", error.code);
+  console.log("Response:", error.response);
     }
   };
 

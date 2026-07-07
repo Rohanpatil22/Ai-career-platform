@@ -6,15 +6,17 @@ import jwt from 'jsonwebtoken';
 export const registerUser=async(req, res)=>{
 
     try{
+        console.log(req.body);
     const {name,email,password}= req.body;
 
     if(!name || !email || !password){
 
-        return res.status(400).json({messsage:'Please fill all the fields'});
+        return res.status(400).json({message:'Please fill all the fields'});
     }
 
     const userExits=await User.findOne({email});
 
+    
     if(userExits){ return res.status(400).json({message:'User already exists'});}
 
     const hashPassword= await bcrypt.hash(password,10);
