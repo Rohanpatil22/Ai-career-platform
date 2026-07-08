@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import api from "./services/api.js";
+import { toast } from "react-toastify";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -24,14 +25,12 @@ const Signup = () => {
       // const response = await axios.post("/api/auth/signup", data);
       const response = await api.post("/auth/register", data);
       console.log(response.data);
-      alert("Account Created Successfully!");
-
+     
+      toast.success("Account created successfully!");
       reset();
     } catch (error) {
-      console.log("Full Error:", error);
-  console.log("Message:", error.message);
-  console.log("Code:", error.code);
-  console.log("Response:", error.response);
+      
+      toast.error(error.response.data.message || "An error occurred during signup.");
     }
   };
 

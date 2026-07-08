@@ -2,6 +2,7 @@ import { useState } from 'react'
 import LandingPage from './LandingPage.jsx';
 import Navbar from './Navbar.jsx';
 import { Outlet } from 'react-router-dom';
+import { ToastContainer } from "react-toastify";
 
 
 function App() {
@@ -9,7 +10,15 @@ function App() {
 
   return (
     <>
-
+       <ToastContainer
+                position="top-center"
+                autoClose={3000}
+                hideProgressBar={false}
+                newestOnTop
+                closeOnClick
+                pauseOnHover
+                theme="colored"
+            />
       <Navbar />
       <Outlet />
     </>

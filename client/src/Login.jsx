@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from 'react-hook-form';
 import api from './services/api.js';
+import { toast } from "react-toastify";
 
 
 const Login = () => {
@@ -24,11 +25,12 @@ const Login = () => {
             const res= await api.post("/auth/login", data);
             console.log("Response from server:", res.data);
             // Handle successful login (e.g., redirect, show success message)
+            toast.success("Login successful!");
 
             
         } catch (error) {
            console.log(error.response);
-    console.log(error.response.data);
+    toast.error(error.response.data.message || "An error occurred during login.");
          
         }
     };
