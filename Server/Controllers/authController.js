@@ -62,6 +62,13 @@ export const loginUser=async(req,res)=>{
 
     const token= jwt.sign({userId:userExists._id},process.env.JWT_SECRET,{expiresIn:'1h'});
 
+    res.cookie("token", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge:   10 * 60 * 1000, 
+});
+
     res.status(200).json({
         message:'Login successful',
         token,
@@ -72,12 +79,7 @@ export const loginUser=async(req,res)=>{
         }
     });
 
-    res.cookie("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge:   10 * 60 * 1000, 
-});
+    
 
 }catch(err)
 {

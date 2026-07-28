@@ -1,13 +1,15 @@
 import react from 'react'
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { useForm } from 'react-hook-form';
+import { Link ,useNavigate} from "react-router-dom";
+import { useForm, } from 'react-hook-form';
 import api from './services/api.js';
 import { toast } from "react-toastify";
 
 
+
 const Login = () => {
     
+    const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
     
     const { register, handleSubmit, formState: { errors,isSubmitting } } = useForm();
@@ -26,12 +28,13 @@ const Login = () => {
             console.log("Response from server:", res.data);
             // Handle successful login (e.g., redirect, show success message)
             toast.success("Login successful!");
+            navigate("/dashboard");
 
             
         } catch (error) {
-           console.log(error.response);
-    toast.error(error.response.data.message || "An error occurred during login.");
-         
+            console.log("Inside catch block");
+            console.log(error.response);
+            toast.error("An error occurred during login.");
         }
     };
 
