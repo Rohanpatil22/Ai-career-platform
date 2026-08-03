@@ -21,6 +21,7 @@ const pdfParse = require("pdf-parse");
 
 export const uploadresume=async(req, res)=>{
 
+  console.log('Uploading resume...');
     try{
         if(!req.file)
         {
@@ -50,7 +51,7 @@ export const uploadresume=async(req, res)=>{
         });
     }
 
-
+    console.log("Extracted Text:", extractedText);
     const analysis = await analyzeResume(extractedText);
    // const analysis = await analyzeResume('Hello');
     console.log("Resume Analysis:", analysis);

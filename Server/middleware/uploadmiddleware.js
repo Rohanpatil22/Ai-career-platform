@@ -2,6 +2,7 @@ import multer from 'multer';
 import path from 'path';
 
 const storage = multer.diskStorage({
+ 
   destination(req, file, cb) {
     cb(null, "Uploads/");
   },
@@ -11,6 +12,7 @@ const storage = multer.diskStorage({
 });
 
 function checkFileType(file, cb) {
+   console.log('Storage configuration set up...');
   const filetypes = /pdf|doc|docx/;
   const extname = filetypes.test(
     path.extname(file.originalname).toLowerCase()

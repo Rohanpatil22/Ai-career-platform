@@ -1,9 +1,19 @@
 import React from 'react';
 import { useState } from "react";
-import { Menu, X, User,LayoutDashboard,FileUser,NotebookPen,MessageSquare } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { Menu, X, User,LayoutDashboard,FileUser,NotebookPen,MessageSquare, Outdent } from "lucide-react";
+import { NavLink, Outlet,useLocation } from "react-router-dom";
 
 function Dashboard() {
+  const location = useLocation();
+  const pathToTitleMap = {
+    "/dashboard/content": "Dashboard",
+    "/dashboard/resume": "Resume Upload", 
+    "/dashboard/job-match": "Job Match",
+    "/dashboard/mock-interview": "Mock Interview",
+    "/dashboard/profile": "Profile",
+  };  
+
+  const title = pathToTitleMap[location.pathname] || "Dashboard";
 
   const [isOpen, setIsOpen] = useState(false);
     return(
@@ -32,21 +42,21 @@ function Dashboard() {
 
         {/* Navigation Links */}
         <nav className="flex flex-col px-4 gap-2">
-          <a href="" className="text-gray-800 text-lg hover:font-bold py-2">
+          <NavLink to="/dashboard/content" className="text-gray-800 text-lg hover:font-bold py-2">
             <LayoutDashboard size={30} className="inline-block mr-4" /><span>Dashboard</span>
-          </a>
-          <a href="" className="text-gray-800 text-lg hover:font-bold py-2">
+          </NavLink>
+          <NavLink to="/dashboard/resume" className="text-gray-800 text-lg hover:font-bold py-2">
             <FileUser size={30} className="inline-block mr-4" /><span>Resume</span>
-          </a>
-           <a href="" className="text-gray-800 text-lg hover:font-bold  py-2">
+          </NavLink>
+           <NavLink to="/dashboard/job-match" className="text-gray-800 text-lg hover:font-bold  py-2">
             <NotebookPen size={30} className="inline-block mr-4" /><span>Job Match</span>
-          </a>
-          <a href="" className="text-gray-800 text-lg  hover:font-bold  py-2">
+          </NavLink>
+          <NavLink to="/dashboard/mock-interview" className="text-gray-800 text-lg  hover:font-bold  py-2">
             <MessageSquare size={30} className="inline-block mr-4" /><span>Mock Interview</span>
-          </a>
-          <a href="" className="text-gray-800 text-lg  hover:font-bold  py-2">
+          </NavLink>
+          <NavLink to="/dashboard/profile" className="text-gray-800 text-lg  hover:font-bold  py-2">
             <User size={30} className="inline-block mr-4" /><span>Profile</span>
-          </a>
+          </NavLink>
         </nav>
       </aside>
 
@@ -65,12 +75,12 @@ function Dashboard() {
           </button>
 
           <h1 className="ml-4 text-black-800 text-xl font-semibold">
-            Dashboard
+            {title}
           </h1>
         </header>
 
         <main className="p-6 text-white">
-          Your page content...
+          <Outlet/>
         </main>
       </div>
 

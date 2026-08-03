@@ -9,6 +9,8 @@ import Login from './Login.jsx';
 import Signup from './Signup.jsx';
 import  LandingPage from './LandingPage.jsx';
 import Dashboard from './Dashboard.jsx';
+import ResumeUpload from './ResumeUpload.jsx';
+import DashboardContent from './DashboardContent.jsx';
 
 createRoot(document.getElementById('root')).render(
   
@@ -18,8 +20,15 @@ createRoot(document.getElementById('root')).render(
                 <Route index element={<LandingPage />} />
                 <Route path='/login'  element={<Login/>} />
                 <Route path='/signup' element={<Signup/>} />
-                <Route path='/dashboard' element={<Dashboard/>} />
+                <Route path='/dashboard' element={<Dashboard/>} >
+
+                    <Route path='/dashboard/content' element={<DashboardContent />} />
+                    <Route path='/dashboard/resume' element={<ResumeUpload />} />
+                
+               </Route >
             </Route>
+
+          
         </Routes>
     </BrowserRouter>    
  
