@@ -2,10 +2,13 @@ import React, { useState, useCallback } from "react";
 import { Upload, FileText, X } from "lucide-react";
 import { useDropzone } from "react-dropzone";
 import api from "./services/api.js";
+import ResumeAnalysis from "./ResumeAnalysis.jsx";
 
 function ResumeUpload() {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [analysisResult, setAnalysisResult] = useState({});
+  const [check, setCheck] = useState(true);
 
   const onDrop = useCallback((acceptedFiles) => {
     if (acceptedFiles.length > 0) {
@@ -39,7 +42,10 @@ function ResumeUpload() {
 
       const res = await api.post("/resumes/upload", formData);
 
+      setCheck(false);
       console.log(res.data);
+  console.log(res.data.resume.analysis);
+      setAnalysisResult(res.data.resume.analysis);
     } catch (err) {
       console.log(err);
     } finally {
@@ -48,6 +54,8 @@ function ResumeUpload() {
   };
 
   return (
+    <>
+   {check &&
     <div className="max-w-3xl mx-auto">
       <div className="bg-[#1f2937] border border-gray-700 rounded-2xl p-8 shadow-xl">
         <h2 className="text-2xl font-bold text-white mb-2">
@@ -135,7 +143,13 @@ function ResumeUpload() {
         </button>
       </div>
     </div>
+      }
+      {
+        !check && <ResumeAnalysis analysisResult={analysisResult} setCheck={setCheck} />
+      }
+    </>
   );
+
 }
 
 export default ResumeUpload;

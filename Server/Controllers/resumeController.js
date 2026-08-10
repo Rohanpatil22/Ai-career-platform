@@ -16,7 +16,7 @@ const client = new OpenAI({
 
 
 const require = createRequire(import.meta.url);
-const pdfParse = require("pdf-parse");
+const { PDFParse } = require("pdf-parse");
 
 
 export const uploadresume=async(req, res)=>{
@@ -33,9 +33,19 @@ export const uploadresume=async(req, res)=>{
 
         //PDF file
         if (req.file.mimetype === "application/pdf") {
+          console.log("Processing PDF file:", filePath);
         const dataBuffer = fs.readFileSync(filePath);
-        const data = await pdfParse(dataBuffer);
-        extractedText = data.text;
+        const parser = new PDFParse({
+        data: dataBuffer
+    });
+
+    const result = await parser.getText();
+
+
+        console.log("PDF pages:", result.numpages);
+    console.log("Extracted text:", JSON.stringify(result.text));
+    console.log("Extracted text length:", result.text?.length);
+        extractedText = result.text;
         }
 
         //DOCX file
@@ -59,7 +69,7 @@ export const uploadresume=async(req, res)=>{
         const resume = await Resume.create({
         user: req.user._id,
         rawText: extractedText,
-        analysis,
+        analysis: JSON.parse(analysis),
         originalFile: req.file.filename,
         });
 
@@ -82,19 +92,31 @@ const analyzeResume = async (resumeText) => {
     //const trimmedResume = resumeText.slice(0, 4000);
 
     const prompt = `
-You are an ATS resume evaluator.
-
-Analyze the following resume and provide:
-
-1. Resume score out of 100
-2. ATS compatibility score
-3. Strengths
-4. Weaknesses
-5. Missing skills
-6. Suggestions for improvement
+Analyze the following resume.
 
 Resume:
 ${resumeText}
+
+Return ONLY valid JSON. Do not include markdown, code fences, or any additional text.
+
+Use exactly this structure:
+
+{
+  "resumeScore": 0,
+  "atsScore": 0,
+  "strengths": [],
+  "weaknesses": [],
+  "missingSkills": [],
+  "suggestions": []
+}
+
+Rules:
+- resumeScore: number from 0 to 100
+- atsScore: number from 0 to 100
+- strengths: array of strings
+- weaknesses: array of strings
+- missingSkills: array of strings
+- suggestions: array of strings
 `;
 
     const response = await client.chat.completions.create({

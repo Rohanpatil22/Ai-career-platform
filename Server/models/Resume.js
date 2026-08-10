@@ -17,8 +17,29 @@ const ResumeSchema= new mongoose.Schema({
     },
     
      analysis: {
-      type: String,
-      required: true,
+      resumeScore: {
+                type: Number
+            },
+
+            atsScore: {
+                type: Number
+            },
+
+            strengths: {
+                type: [String]
+            },
+
+            weaknesses: {
+                type: [String]
+            },
+
+            missingSkills: {
+                type: [String]
+            },
+
+            suggestions: {
+                type: [String]
+            }
     },
 
     originalFile:{
