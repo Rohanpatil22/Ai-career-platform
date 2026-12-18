@@ -1,4 +1,5 @@
 import axios from "axios";
+import { signInUrl } from "./authRedirect.js";
 
 const api= axios.create({
 
@@ -6,5 +7,18 @@ const api= axios.create({
     
     withCredentials: true,
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const requestPath = error.config?.url || "";
+    const isAuthForm = /\/auth\/(login|register)(?:\?|$)/.test(requestPath);
+    if (error.response?.status === 401 && !error.config?.skipAuthRedirect && !isAuthForm && window.location.pathname !== "/login") {
+      const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      window.location.replace(signInUrl(currentPath));
+    }
+    return Promise.reject(error);
+  }
+);
 
 export default api;

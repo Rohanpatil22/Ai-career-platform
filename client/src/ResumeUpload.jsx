@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { Upload, FileText, X } from "lucide-react";
 import { useDropzone } from "react-dropzone";
 import api from "./services/api.js";
@@ -9,6 +9,33 @@ function ResumeUpload() {
   const [loading, setLoading] = useState(false);
   const [analysisResult, setAnalysisResult] = useState({});
   const [check, setCheck] = useState(true);
+  const [error, setError] = useState("");
+  const [resumeId, setResumeId] = useState(null);
+  const [initializing, setInitializing] = useState(true);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [dismissing, setDismissing] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    api.get("/resumes/latest", { signal: controller.signal })
+      .then(({ data }) => {
+        if (controller.signal.aborted) return;
+        if (data.resume?.analysis) {
+          setResumeId(data.resume._id);
+          setAnalysisResult(data.resume.analysis);
+          setCheck(false);
+        }
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          setLoadFailed(true);
+          setError(err.response?.data?.message || "Could not load your saved review.");
+        }
+      })
+      .finally(() => { if (!controller.signal.aborted) setInitializing(false); });
+    return () => controller.abort();
+  }, [loadAttempt]);
 
   const onDrop = useCallback((acceptedFiles) => {
     if (acceptedFiles.length > 0) {
@@ -31,27 +58,50 @@ function ResumeUpload() {
     setFile(null);
   };
 
+  const tryAgain = async () => {
+    if (!resumeId || dismissing) return;
+    setDismissing(true);
+    setError("");
+    try {
+      await api.patch(`/resumes/${resumeId}/dismiss`);
+      setAnalysisResult({});
+      setResumeId(null);
+      setFile(null);
+      setCheck(true);
+    } catch (err) {
+      setError(err.response?.data?.message || "Could not open a new upload. Please try again.");
+    } finally {
+      setDismissing(false);
+    }
+  };
+
   const handleUpload = async () => {
     if (!file) return;
 
     try {
       setLoading(true);
+      setError("");
 
       const formData = new FormData();
       formData.append("resume", file);
 
       const res = await api.post("/resumes/upload", formData);
 
+      setResumeId(res.data.resume._id);
       setCheck(false);
-      console.log(res.data);
-  console.log(res.data.resume.analysis);
       setAnalysisResult(res.data.resume.analysis);
     } catch (err) {
       console.log(err);
+      setError(err.response?.data?.message || "We couldn't analyze that file. Please try again.");
     } finally {
       setLoading(false);
     }
   };
+
+  if (initializing) return <p role="status" className="p-6 text-center text-slate-600">Loading your saved review…</p>;
+  if (loadFailed) {
+    return <div role="alert" className="mx-auto max-w-lg rounded-xl bg-red-50 p-5 text-red-800">{error} <button type="button" className="ml-2 font-bold underline" onClick={() => { setError(""); setInitializing(true); setLoadFailed(false); setLoadAttempt((n) => n + 1); }}>Try again</button></div>;
+  }
 
   return (
     <>
@@ -66,6 +116,8 @@ function ResumeUpload() {
           Upload your latest resume to receive AI-powered analysis,
           ATS score, missing skills, and improvement suggestions.
         </p>
+
+        {error && <p role="alert" className="mb-5 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p>}
 
         {/* Drag & Drop Area */}
         <div
@@ -145,7 +197,10 @@ function ResumeUpload() {
     </div>
       }
       {
-        !check && <ResumeAnalysis analysisResult={analysisResult} setCheck={setCheck} />
+        !check && <>
+          {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-800">{error}</p>}
+          <ResumeAnalysis analysisResult={analysisResult} onTryAgain={tryAgain} dismissing={dismissing} />
+        </>
       }
     </>
   );

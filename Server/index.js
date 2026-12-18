@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import authRoutes from './Routes/authRoutes.js';
 import userRoutes from './Routes/userRoutes.js';
 import resumeRoutes from './Routes/resumeRoutes.js';
+import jobRoutes from './Routes/jobRoutes.js';
 import cookieParser from 'cookie-parser';
 
 dotenv.config();
@@ -32,6 +33,7 @@ res.send('<h1>Server is running</h1>');
 app.use('/api/auth',authRoutes);
 app.use('/api/user', userRoutes);
 app.use("/api/resumes", resumeRoutes);
+app.use("/api/jobs", jobRoutes);
 
 const PORT=process.env.PORT || 5000;
 

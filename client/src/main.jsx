@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
 import "react-toastify/dist/ReactToastify.css";
 
 import Login from './Login.jsx';
@@ -11,6 +11,8 @@ import  LandingPage from './LandingPage.jsx';
 import Dashboard from './Dashboard.jsx';
 import ResumeUpload from './ResumeUpload.jsx';
 import DashboardContent from './DashboardContent.jsx';
+import JobMatch from './JobMatch.jsx';
+import RequireAuth from './RequireAuth.jsx';
 
 createRoot(document.getElementById('root')).render(
   
@@ -20,10 +22,13 @@ createRoot(document.getElementById('root')).render(
                 <Route index element={<LandingPage />} />
                 <Route path='/login'  element={<Login/>} />
                 <Route path='/signup' element={<Signup/>} />
-                <Route path='/dashboard' element={<Dashboard/>} >
+                <Route path='/job-match' element={<main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-7"><JobMatch publicView /></main>} />
+                <Route path='/dashboard' element={<RequireAuth><Dashboard /></RequireAuth>} >
+                    <Route index element={<Navigate to="content" replace />} />
 
                     <Route path='/dashboard/content' element={<DashboardContent />} />
                     <Route path='/dashboard/resume' element={<ResumeUpload />} />
+                    <Route path='/dashboard/job-match' element={<JobMatch />} />
                 
                </Route >
             </Route>

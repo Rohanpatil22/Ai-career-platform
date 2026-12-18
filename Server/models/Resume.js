@@ -46,6 +46,10 @@ const ResumeSchema= new mongoose.Schema({
 
         type:String,
         required:true,
+    },
+    analysisDismissedAt: {
+        type: Date,
+        default: null,
     }
 },{timestamps:true});
 
