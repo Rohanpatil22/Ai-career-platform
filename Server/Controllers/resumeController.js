@@ -66,7 +66,7 @@ export const uploadresume=async(req, res)=>{
         user: req.user._id,
         rawText: extractedText,
         analysis,
-        originalFile: req.file.filename,
+        originalFile: req.file.originalname,
         });
 
         res.status(201).json({
@@ -76,7 +76,9 @@ export const uploadresume=async(req, res)=>{
 
     }catch(error){
 
-        return res.status(500).json({message:error.message});
+        return res.status(500).json({message:"Could not analyze this resume. Please try again."});
+    } finally {
+      if (req.file?.path) await fs.promises.unlink(req.file.path).catch(() => {});
     }
 
 }

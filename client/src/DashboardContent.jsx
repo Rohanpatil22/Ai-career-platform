@@ -99,7 +99,7 @@ function DashboardContent() {
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-cyan-50 text-cyan-700"><FileSearch size={21} /></span>
           <h2 className="mt-4 text-lg font-bold text-slate-900">Ready when you are</h2>
           <p className="mt-2 text-sm leading-6 text-slate-500">Start with a recent resume. You’ll get practical feedback you can use before sending your next application.</p>
-          <div className="mt-5 flex items-center gap-2 text-xs font-medium text-slate-600"><Check size={15} className="text-emerald-600" /> PDF, DOC, and DOCX supported</div>
+          <div className="mt-5 flex items-center gap-2 text-xs font-medium text-slate-600"><Check size={15} className="text-emerald-600" /> PDF and DOCX supported</div>
           <Link to="/dashboard/resume" className="mt-5 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-800">
             Upload a resume <ArrowRight size={16} />
           </Link>

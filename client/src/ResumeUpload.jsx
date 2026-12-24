@@ -48,7 +48,6 @@ function ResumeUpload() {
     multiple: false,
     accept: {
       "application/pdf": [".pdf"],
-      "application/msword": [".doc"],
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
         [".docx"],
     },
@@ -148,7 +147,7 @@ function ResumeUpload() {
           </p>
 
           <p className="text-gray-500 text-sm mt-4">
-            PDF • DOC • DOCX
+            PDF or DOCX · up to 3 MB
           </p>
         </div>
 

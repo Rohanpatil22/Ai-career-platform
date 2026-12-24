@@ -1,26 +1,24 @@
 import multer from 'multer';
 import path from 'path';
+import os from 'os';
+import { randomUUID } from 'crypto';
 
 const storage = multer.diskStorage({
  
   destination(req, file, cb) {
-    cb(null, "Uploads/");
+    cb(null, os.tmpdir());
   },
   filename(req, file, cb) {
-    cb(null, `${Date.now()}-${file.originalname}`);
+    cb(null, `${randomUUID()}${path.extname(file.originalname).toLowerCase()}`);
   },
 });
 
 function checkFileType(file, cb) {
    console.log('Storage configuration set up...');
-  const filetypes = /pdf|doc|docx/;
-  const extname = filetypes.test(
-    path.extname(file.originalname).toLowerCase()
-  );
+  const extname = [".pdf", ".docx"].includes(path.extname(file.originalname).toLowerCase());
 
   const allowedMimeTypes = [
     "application/pdf",
-    "application/msword",
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   ];
 
@@ -29,13 +27,14 @@ function checkFileType(file, cb) {
   if (extname && mimetype) {
     cb(null, true);
   } else {
-    cb("Only PDF and DOC/DOCX files allowed!");
+    cb(new Error("Only PDF and DOCX files allowed!"));
 
   }
 }
 
 export const upload = multer({
   storage,
+  limits: { fileSize: 3 * 1024 * 1024, files: 1 },
   fileFilter: function (req, file, cb) {
     checkFileType(file, cb);
   },

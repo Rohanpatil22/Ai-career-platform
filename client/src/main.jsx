@@ -13,6 +13,8 @@ import ResumeUpload from './ResumeUpload.jsx';
 import DashboardContent from './DashboardContent.jsx';
 import JobMatch from './JobMatch.jsx';
 import RequireAuth from './RequireAuth.jsx';
+import Profile from './Profile.jsx';
+import MockInterview from './MockInterview.jsx';
 
 createRoot(document.getElementById('root')).render(
   
@@ -29,6 +31,8 @@ createRoot(document.getElementById('root')).render(
                     <Route path='/dashboard/content' element={<DashboardContent />} />
                     <Route path='/dashboard/resume' element={<ResumeUpload />} />
                     <Route path='/dashboard/job-match' element={<JobMatch />} />
+                    <Route path='/dashboard/profile' element={<Profile />} />
+                    <Route path='/dashboard/mock-interview' element={<MockInterview />} />
                 
                </Route >
             </Route>

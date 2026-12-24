@@ -85,7 +85,7 @@ function Dashboard() {
           </div>
           <div className="hidden items-center gap-3 sm:flex">
             <span className="text-sm text-slate-500">Your next step starts here</span>
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">AI</span>
+            <NavLink to="/dashboard/profile" aria-label="Open your profile" className="grid h-9 w-9 place-items-center rounded-full bg-blue-100 text-blue-700 transition hover:bg-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500"><UserRound size={19} /></NavLink>
           </div>
         </header>
         <main className="px-4 py-6 sm:px-7 sm:py-8 lg:px-10">
