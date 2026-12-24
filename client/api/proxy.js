@@ -13,9 +13,13 @@ export default function handler(req, res) {
   }
 
   const incoming = new URL(req.url, "http://localhost");
-  if (!incoming.pathname.startsWith("/api/")) return res.status(404).end();
+  const route = incoming.searchParams.get("__route");
+  if (!route || route.split("/").some((part) => !part || part === "." || part === "..")) {
+    return res.status(404).end();
+  }
+  incoming.searchParams.delete("__route");
   const target = new URL(backend.origin);
-  target.pathname = incoming.pathname;
+  target.pathname = `/api/${route}`;
   target.search = incoming.search;
 
   const headers = {};
