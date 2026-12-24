@@ -2,8 +2,6 @@
 
 **Live app:** [AI Career Platform](https://ai-career-platform-tau.vercel.app/)
 
-For deployment instructions, see [Deploy to Render and Vercel](DEPLOYMENT.md).
-
 Interview AI Career Studio is a web application that helps users review a resume, search for jobs, find matching jobs, and practice interviews using their saved resume.
 
 ## What you can do
